@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#15343f">
+<meta name="description" content="Síťové služby ve škole. Přednáška pro navazující magisterské studium, 1. prosince 2026.">
+<title>Síťové služby ve škole</title>
+<style>
+:root { color-scheme: light; font-family: system-ui, sans-serif; color: #15343f; background: #e4e9e6; --nav: #15343f; }
+*,*::before,*::after { box-sizing: border-box; }
+body { margin: 0; height: 100vh; height: 100dvh; display: grid; grid-template-rows: minmax(0,1fr) auto; }
+[hidden] { display: none !important; }
+#stage { min-width: 0; min-height: 0; overflow: auto; container-type: size; display: grid; place-items: center; }
+#stage:focus { outline: none; }
+.slide { position: relative; width: min(100cqw,177.7777778cqh); aspect-ratio: 16 / 9; background: #f8f7f1; }
+.slide.dark { background: #15343f; color: #deeee9; }
+.projection { display: block; width: 100%; height: auto; }
+.sr, body:not(.reading) .copy, body:not(.reading) .experiment span { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.experiment { position: absolute; left: var(--x); top: var(--y); width: var(--w); height: var(--h); }
+.experiment:hover { background-color: rgb(0 105 103 / 8%); }
+.experiment:focus-visible { outline: 4px solid #006967; outline-offset: -4px; }
+.controls { display: flex; justify-content: space-between; align-items: center; gap: .75rem; padding: 6px clamp(8px,2.4vw,36px) max(6px,env(safe-area-inset-bottom)); background: var(--nav); color: #f6f7ee; }
+.controls div { display: flex; align-items: center; gap: 5px; min-width: 0; }
+.controls button,.controls select,.controls a { font: inherit; font-size: .9rem; color: inherit; padding: 7px 12px; line-height: 1.2; border: 1px solid transparent; background: transparent; border-radius: 4px; text-decoration: none; cursor: pointer; }
+.controls button:disabled { opacity: .35; cursor: default; }
+.controls button:hover:not(:disabled),.controls a:hover,.controls [aria-pressed=true] { background: #32525a; }
+.controls button:focus-visible,.controls select:focus-visible,.controls a:focus-visible { outline: 2px solid #a6ddcf; outline-offset: 1px; }
+.controls select { width: min(38vw,36rem); border-color: #52716e; background: #1d414a; text-overflow: ellipsis; }
+.controls .arrow { min-width: 40px; min-height: 36px; font-size: 1.2rem; padding: 5px 9px; }
+body.reading #stage { display: block; background: #edf0e9; }
+.reading .slide { margin: 0 auto; width: min(100%,55rem); min-height: 100%; aspect-ratio: auto; padding: clamp(20px,5vw,62px); }
+.reading .projection { display: none; }
+.copy { line-height: 1.5; font-size: clamp(1.02rem,1.1vw + .5rem,1.3rem); overflow-wrap: anywhere; }
+.copy .kicker { margin: 0 0 .7rem; font-size: .85rem; font-weight: 650; color: #006967; }
+.dark .kicker,.dark dt { color: #a6ddcf; }
+.copy h1 { font-size: clamp(2rem,4vw,3.8rem); margin: .25em 0 .65em; color: #15343f; line-height: 1.05; letter-spacing: -.025em; }
+.dark h1 { color: white; }
+.subtitle { font-size: 1.3em; }
+.author { margin-top: 2.7rem; }
+dl { margin: 0; }
+dl div { padding: .8em 0; border-top: 1px solid #bdd0cd; }
+.dark dl div { border-color: #49666e; }
+dt { font-weight: 700; color: #006967; }
+dd { margin: .22em 0 0; } code { font-size: .92em; }
+.reading .prompt,.reading .experiment { display: block; position: static; width: auto; height: auto; margin: 1.1em 0 0; background: #e5f0ec; color: #15343f; padding: .8em 1em; border-left: 4px solid #006967; font-weight: 600; }
+.reading .dark .prompt { background: #37545d; color: white; border-color: #a6ddcf; }
+@media (max-width:740px) { .controls { flex-wrap: wrap; justify-content: center; column-gap: 8px; row-gap: 2px; } .controls select { width: min(55vw,24rem); } }
+@media (max-width:600px) and (orientation:portrait) { .controls div { width: 100%; justify-content: center; } .controls select { flex: 1; } .controls button,.controls a,.controls select { min-height: 40px; } }
+@media (max-height:430px) and (orientation:landscape) { .controls { flex-wrap: nowrap; padding-block: 2px; } .controls button,.controls a,.controls select { font-size: .8rem; min-height: 27px; padding-block: 3px; } .controls select { width: 37vw; } }
+</style>
+</head>
+<body>
+<main id="stage" tabindex="-1" aria-label="Prezentace Síťové služby ve škole">
+<section class="slide dark" data-slide="1" aria-labelledby="titulek-1">
+<img class="projection" alt="" width="1280" height="720" src="snimky/01.svg" fetchpriority="high">
+<div class="copy">
+<p class="kicker">Správa technických a síťových systémů  /  NMgr.</p>
+<h1 id="titulek-1">Síťové služby ve škole</h1>
+<p class="subtitle">Školní portál odpovídá na ping.<br>Proč se studentům neotevře v prohlížeči?</p>
+<p class="author">Martin Beneš   ·   1. prosince 2026</p>
+</div>
+</section>
+<section class="slide" data-slide="2" aria-labelledby="titulek-2" hidden>
+<img class="projection" alt="" width="1280" height="720" src="snimky/02.svg" loading="lazy">
+<div class="copy">
+<p class="kicker">Návaznost na říjen</p>
+<h1 id="titulek-2">Co už víme z října</h1>
+<dl>
+<div><dt>DHCP</dt><dd>Notebook může ze zápůjčky získat IP adresu, masku, výchozí bránu i adresu DNS serveru.</dd></div>
+<div><dt>DNS</dt><dd>Překlad jména portálu vrátil IPv4 adresu. Víme, kam se klient právě pokusí připojit.</dd></div>
+<div><dt>Ping</dt><dd>Ze stejného notebooku přišla odpověď na ICMP Echo. Uživatel ale stále čeká na stránku.</dd></div>
+</dl>
+<p class="prompt">Kterým testem se teď nejvíc přiblížíte tomu, co dělá uživatel?</p>
+</div>
+</section>
+<section class="slide" data-slide="3" aria-labelledby="titulek-3" hidden>
+<img class="projection" alt="" width="1280" height="720" src="snimky/03.svg" loading="lazy">
+<div class="copy">
+<p class="kicker">Přenos dat</p>
+<h1 id="titulek-3">TCP a UDP</h1>
+<dl>
+<div><dt>TCP</dt><dd>Naváže spojení. Aplikaci předává bajty ve správném pořadí a ztracené části se pokusí doručit znovu.</dd></div>
+<div><dt>UDP</dt><dd>Posílá jednotlivé datagramy. Případná potvrzení, opakování a řazení řeší protokol nad UDP.</dd></div>
+<div><dt>Kde je potkáte</dt><dd>HTTP/1.1 a HTTP/2 při přístupu přes HTTPS běžně používají TCP. HTTP/3 používá QUIC nad UDP.</dd></div>
+</dl>
+<p class="prompt">Ve firewallu vidíte povolený TCP/443. Co z toho víte o UDP/443?</p>
+</div>
+</section>
+<section class="slide dark" data-slide="4" aria-labelledby="titulek-4" hidden>
+<img class="projection" alt="" width="1280" height="720" src="snimky/04.svg" loading="lazy">
+<div class="copy">
+<p class="kicker">Stopa jednoho spojení  /  modelový příklad</p>
+<h1 id="titulek-4">Komu patří port 443?</h1>
+<dl>
+<div><dt>1   SYN</dt><dd><code>192.0.2.24:53142   →   192.0.2.80:443</code></dd></div>
+<div><dt>2   SYN + ACK</dt><dd><code>192.0.2.80:443     →   192.0.2.24:53142</code></dd></div>
+<div><dt>3   ACK</dt><dd><code>192.0.2.24:53142   →   192.0.2.80:443</code></dd></div>
+</dl>
+<p class="prompt">Klient zahájil spojení z dočasného portu 53142. Co víme po třetím kroku a co musí ještě ověřit prohlížeč?</p>
+</div>
+</section>
+<section class="slide" data-slide="5" aria-labelledby="titulek-5" hidden>
+<img class="projection" alt="" width="1280" height="720" src="snimky/05.svg" loading="lazy">
+<div class="copy">
+<p class="kicker">Od zadání adresy k obsahu stránky</p>
+<h1 id="titulek-5">Co ověřuje HTTPS?</h1>
+<dl>
+<div><dt>1   DNS</dt><dd>Jakou IP adresu dostane klient pro portal.skola.test?</dd></div>
+<div><dt>2   TCP</dt><dd>Pro náš příklad s HTTP/2 klient naváže spojení s cílovým portem 443.</dd></div>
+<div><dt>3   TLS</dt><dd>Klient při ověření certifikátu zkontroluje jméno serveru, řetězec důvěry a časovou platnost.</dd></div>
+<div><dt>4   HTTP</dt><dd>Klient požádá o stránku. Vedle stavového kódu zkontroluje také očekávaný obsah.</dd></div>
+</dl>
+<p class="prompt">Kde může být problém, když server odpoví kódem 200, ale vrátí jinou stránku?</p>
+</div>
+</section>
+<section class="slide" data-slide="6" aria-labelledby="titulek-6" hidden>
+<img class="projection" alt="" width="1280" height="720" src="snimky/06.svg" loading="lazy">
+<div class="copy">
+<p class="kicker">Práce ve dvojicích  /  tři nezávislá pozorování</p>
+<h1 id="titulek-6">Tři hlášení o jednom portálu</h1>
+<dl>
+<div><dt>A</dt><dd>Jméno se přeložilo. Pokus o TCP spojení na cílový port 443 skončil „Connection refused“.</dd></div>
+<div><dt>B</dt><dd>Spojení se navázalo. Certifikát platí pro tisk.skola.test, zatímco v adrese je portal.skola.test.</dd></div>
+<div><dt>C</dt><dd>Prohlížeč ověřil certifikát. Portál vrátil odpověď „HTTP 503 Service Unavailable“.</dd></div>
+</dl>
+<p class="prompt">U každého hlášení určete poslední úspěšný krok a navrhněte jeden další test.</p>
+</div>
+</section>
+<section class="slide" data-slide="7" aria-labelledby="titulek-7" hidden>
+<img class="projection" alt="" width="1280" height="720" src="snimky/07.svg" loading="lazy">
+<div class="copy">
+<p class="kicker">Jakou službu potřebuje uživatel?</p>
+<h1 id="titulek-7">Správa, pošta a sdílené soubory</h1>
+<dl>
+<div><dt>SSH  ·  TCP 22</dt><dd>Správce se bezpečně přihlásí na server a může spouštět příkazy.</dd></div>
+<div><dt>SMTP  ·  TCP 587</dt><dd>Poštovní klient předává zprávu k odeslání. Na portu 587 běžně přechází na TLS pomocí STARTTLS.</dd></div>
+<div><dt>IMAPS  ·  TCP 993</dt><dd>Klient přes TLS načítá a synchronizuje schránku na serveru.</dd></div>
+<div><dt>NFSv4  ·  TCP 2049</dt><dd>Počítač může připojit sdílený adresář. Přístup k souborům dále určují oprávnění.</dd></div>
+</dl>
+<p class="prompt">Nová pošta přichází, odesílání selhává. Kterou službu ověříte jako první?</p>
+</div>
+</section>
+<section class="slide" data-slide="8" aria-labelledby="titulek-8" hidden>
+<img class="projection" alt="" width="1280" height="720" src="snimky/08.svg" loading="lazy">
+<div class="copy">
+<p class="kicker">Provozní služby</p>
+<h1 id="titulek-8">Čas a dohled ve škole</h1>
+<dl>
+<div><dt>NTP  ·  UDP 123</dt><dd>Zařízení si synchronizují čas. Správný čas pomáhá při kontrole certifikátů i porovnávání záznamů.</dd></div>
+<div><dt>SNMPv3  ·  UDP 161</dt><dd>Dohledový systém se přepínače zeptá například na počet přijatých bajtů na rozhraní.</dd></div>
+<div><dt>Oznámení  ·  UDP 162</dt><dd>Přepínač může sám poslat dohledu oznámení o změně stavu rozhraní.</dd></div>
+</dl>
+<p class="prompt">Dvě zařízení hlásí tutéž událost s rozdílem deseti minut. Co nejdřív zkontrolujete?</p>
+</div>
+</section>
+<section class="slide" data-slide="9" aria-labelledby="titulek-9" hidden>
+<img class="projection" alt="" width="1280" height="720" src="snimky/09.svg" loading="lazy">
+<div class="copy">
+<p class="kicker">Společný pokus  /  NetDiag Lab</p>
+<h1 id="titulek-9">Ping funguje, web ne</h1>
+<dl>
+<div><dt>Otevřete pokus</dt><dd>V modelu pracujete na PC-Uzivatel. Otevíráte http://portal.firma.cz/ na serveru Web-Portal.</dd></div>
+<div><dt>Spusťte kontroly</dt><dd>V části Zadání → Kontrolní testy klikněte na „Spustit vše“. Ve stopě vyhledejte poslední zařízení, ke kterému spojení dospělo.</dd></div>
+<div><dt>Co zkoušíme</dt><dd>Simulovaný portál používá HTTP na TCP/80. Na dalších dvou snímcích je stejná stopa pro práci bez internetu.</dd></div>
+</dl>
+</div>
+<a class="experiment" href="https://benes.dev/netdiag-lab/?preset=broken-l7-firewall" target="_blank" rel="noopener noreferrer" style="--x:5.15625%;--y:78.05556%;--w:89.68750%;--h:14.86111%"><span>Otevřít úlohu v NetDiag Lab</span></a>
+</section>
+<section class="slide dark" data-slide="10" aria-labelledby="titulek-10" hidden>
+<img class="projection" alt="" width="1280" height="720" src="snimky/10.svg" loading="lazy">
+<div class="copy">
+<p class="kicker">NetDiag Lab  /  první měření</p>
+<h1 id="titulek-10">Jak zaznamenat první měření</h1>
+<dl>
+<div><dt>Překlad jména</dt><dd><code>portal.firma.cz   →   172.16.0.10</code></dd></div>
+<div><dt>Jmenný ping</dt><dd>PC-Uzivatel dostal odpověď. Kontrola pingu prošla.</dd></div>
+<div><dt>Pokus o HTTP</dt><dd>TCP/80 dojde na Firewall-DMZ. Stopa zde končí u pravidla „Blokovat HTTP port 80 do DMZ“. Celkem prošla 1 ze 2 kontrol.</dd></div>
+</dl>
+<p class="prompt">Kterou jedinou změnu zkusíte? Předem napište, co se má při stejném testu změnit ve stopě.</p>
+</div>
+</section>
+<section class="slide" data-slide="11" aria-labelledby="titulek-11" hidden>
+<img class="projection" alt="" width="1280" height="720" src="snimky/11.svg" loading="lazy">
+<div class="copy">
+<p class="kicker">NetDiag Lab  /  porovnání výsledků</p>
+<h1 id="titulek-11">Co ukáže opakovaný test?</h1>
+<dl>
+<div><dt>Po povolení TCP/80</dt><dd>Znovu prošla 1 ze 2 kontrol. Tentokrát spojení dorazilo až na Web-Portal. Jeho webová služba je vypnutá.</dd></div>
+<div><dt>Po zapnutí HTTP</dt><dd>Prošly 2 ze 2 kontrol. PC-Uzivatel dostal ze stejné adresy odpověď HTTP/1.1 200 OK a stránku „Vítejte na serveru!“.</dd></div>
+<div><dt>Porovnejte stopy</dt><dd>Vysvětlete, podle kterého údaje poznáte účinek první změny, i když se počet úspěšných kontrol ještě nezvýšil.</dd></div>
+</dl>
+<p class="prompt">Které údaje si ponecháte jako důkaz, že tento konkrétní požadavek už funguje?</p>
+</div>
+</section>
+<section class="slide" data-slide="12" aria-labelledby="titulek-12" hidden>
+<img class="projection" alt="" width="1280" height="720" src="snimky/12.svg" loading="lazy">
+<div class="copy">
+<p class="kicker">Předání služby kolegovi</p>
+<h1 id="titulek-12">Co napsat do hlášení</h1>
+<dl>
+<div><dt>Projev závady</dt><dd>Na kterém počítači jste potíž ověřili? Jakou adresu uživatel zadal a co se mu stalo?</dd></div>
+<div><dt>Zásah</dt><dd>Uveďte obě místa závady a jak se po každé změně posunula komunikace.</dd></div>
+<div><dt>Ověření</dt><dd>Zapište stejný požadavek z klienta po opravě, odpověď serveru a jeden znak očekávané stránky.</dd></div>
+</dl>
+<p class="prompt">Sepište hlášení ve třech větách. Zjistil tento pokus také něco o certifikátu portálu?</p>
+</div>
+</section>
+<section class="slide" data-slide="13" aria-labelledby="titulek-13" hidden>
+<img class="projection" alt="" width="1280" height="720" src="snimky/13.svg" loading="lazy">
+<div class="copy">
+<p class="kicker">Semestrální projekt  /  13 minut</p>
+<h1 id="titulek-13">Návrh projektu na jednu stranu</h1>
+<dl>
+<div><dt>8 min   Napište návrh</dt><dd>Komu má výsledek sloužit? Co zprovozníte nebo změříte, jak to předvedete a co si na tom může vyzkoušet žák?</dd></div>
+<div><dt>3 min   Vyměňte si ho</dt><dd>Spolužák v návrhu vyhledá jeden konkrétní důkaz úspěchu a položí otázku tam, kde mu něco chybí.</dd></div>
+<div><dt>2 min   Zpřesněte ho</dt><dd>Příklad cíle pro školní portál: z klienta ověřím adresu, stav 200 a očekávaný nadpis. Žák vysvětlí rozdíl mezi pingem a kontrolou webu.</dd></div>
+</dl>
+<p class="prompt">Co svému spolužákovi během ukázky opravdu ukážete na obrazovce?</p>
+</div>
+</section>
+<section class="slide dark" data-slide="14" aria-labelledby="titulek-14" hidden>
+<img class="projection" alt="" width="1280" height="720" src="snimky/14.svg" loading="lazy">
+<div class="copy">
+<p class="kicker">Na závěr  /  2 minuty</p>
+<h1 id="titulek-14">Který test prokáže obnovu služby?</h1>
+<dl>
+<div><dt>Školní portál</dt><dd>Vraťte se k modelovému HTTPS portálu ze začátku hodiny. Uživatel má vidět svou školní stránku.</dd></div>
+<div><dt>Vaše odpověď</dt><dd>Napište odkud, na jaké URL a jak ověříte certifikát, stav odpovědi i očekávaný obsah.</dd></div>
+<div><dt>Příště podle plánu</dt><dd>Sítě ve škole: VLAN, Wi-Fi a eduroam, školní informační systémy a správa mobilních zařízení.</dd></div>
+</dl>
+<p class="prompt">„Ping odpovídá.“ Jaký konkrétní důkaz ještě potřebujete?</p>
+</div>
+</section>
+</main>
+<nav class="controls" aria-label="Ovládání prezentace">
+<div><button id="prev" class="arrow" type="button" aria-label="Předchozí snímek" title="Předchozí snímek (←)" disabled>←</button><select id="jump" aria-label="Přejít na snímek">
+<option value="1">01 / 14 · Síťové služby ve škole</option>
+<option value="2">02 / 14 · Co už víme z října</option>
+<option value="3">03 / 14 · TCP a UDP</option>
+<option value="4">04 / 14 · Komu patří port 443?</option>
+<option value="5">05 / 14 · Co ověřuje HTTPS?</option>
+<option value="6">06 / 14 · Tři hlášení o jednom portálu</option>
+<option value="7">07 / 14 · Správa, pošta a sdílené soubory</option>
+<option value="8">08 / 14 · Čas a dohled ve škole</option>
+<option value="9">09 / 14 · Ping funguje, web ne</option>
+<option value="10">10 / 14 · Jak zaznamenat první měření</option>
+<option value="11">11 / 14 · Co ukáže opakovaný test?</option>
+<option value="12">12 / 14 · Co napsat do hlášení</option>
+<option value="13">13 / 14 · Návrh projektu na jednu stranu</option>
+<option value="14">14 / 14 · Který test prokáže obnovu služby?</option>
+</select><button id="next" class="arrow" type="button" aria-label="Další snímek" title="Další snímek (→)">→</button></div>
+<div><button id="reading" type="button" aria-pressed="false" title="Přepnout mezi původním snímkem a textem">Čtení</button><button id="full" type="button" hidden>Celá obrazovka</button><a href="sitove-sluzby.pdf" target="_blank" rel="noopener" aria-label="Otevřít PDF se 14 snímky">PDF</a></div>
+</nav>
+<noscript><p>Všechny snímky jsou k dispozici v <a href="sitove-sluzby.pdf">PDF přednášky</a>.</p></noscript>
+<span id="status" class="sr" role="status" aria-live="polite"></span>
+<script>
+(() => {
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const stage = document.getElementById('stage');
+  const prev = document.getElementById('prev');
+  const next = document.getElementById('next');
+  const jump = document.getElementById('jump');
+  const reading = document.getElementById('reading');
+  const full = document.getElementById('full');
+  const status = document.getElementById('status');
+  let current = 1;
+
+  function show() {
+    const n = Number(location.hash.slice(1));
+    current = Number.isInteger(n) && n >= 1 && n <= slides.length ? n : 1;
+    const moveFocus = stage.contains(document.activeElement);
+    slides.forEach((slide, i) => { slide.hidden = i + 1 !== current; });
+    const title = slides[current - 1].querySelector('h1').textContent;
+    jump.value = String(current);
+    prev.disabled = current === 1;
+    next.disabled = current === slides.length;
+    stage.scrollTop = 0;
+    if (moveFocus) stage.focus({preventScroll:true});
+    document.title = title === 'Síťové služby ve škole' ? title : title + ' · Síťové služby ve škole';
+    status.textContent = 'Snímek ' + current + ' ze ' + slides.length + '. ' + title;
+  }
+
+  function go(n) {
+    if (n >= 1 && n <= slides.length && n !== current) location.hash = String(n);
+  }
+  prev.addEventListener('click', () => go(current - 1));
+  next.addEventListener('click', () => go(current + 1));
+  jump.addEventListener('change', () => go(Number(jump.value)));
+  window.addEventListener('hashchange', show);
+  document.addEventListener('keydown', e => {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.defaultPrevented || e.target.closest('select,textarea,input')) return;
+    if (e.key === ' ' && e.target.closest('button,a')) return;
+    const targets = {ArrowLeft:current-1, ArrowRight:current+1, PageUp:current-1, PageDown:current+1, Home:1, End:slides.length, ' ':current+1};
+    if (Object.hasOwn(targets, e.key)) { e.preventDefault(); go(targets[e.key]); }
+  });
+  function setReading(on) {
+    document.body.classList.toggle('reading', on);
+    reading.setAttribute('aria-pressed', String(on));
+    stage.scrollTop = 0;
+  }
+  setReading(matchMedia('(max-width: 600px) and (orientation: portrait)').matches);
+  reading.addEventListener('click', () => setReading(!document.body.classList.contains('reading')));
+  full.hidden = !document.fullscreenEnabled;
+  full.addEventListener('click', async () => {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await document.documentElement.requestFullscreen();
+    } catch { status.textContent = 'Prohlížeč nepovolil celou obrazovku.'; }
+  });
+  document.addEventListener('fullscreenchange', () => { full.textContent = document.fullscreenElement ? 'Zmenšit' : 'Celá obrazovka'; });
+  show();
+})();
+</script>
+</body>
+</html>
